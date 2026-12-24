@@ -3,11 +3,11 @@
 **Summary:** Smart cloud service advisor, 5-model INR cost calculator, and 24-hour auto-scaling simulator.
 
 - **Student Name:** `[Your Name]`
-- **University Roll Number:** `[Your Roll Number]`
-- **Problem Chosen:** Problem 2 – CloudWise (Variant `27`)
-- **Live Demo:** `[Your Deployed Frontend/App URL]`
-- **Health Endpoint:** `[Your Deployed App URL]/health`
-- **GitHub Repository:** `[Your GitHub Repository URL]`
+- **University Roll Number:** `2500320100827`
+- **Problem Chosen:** `CloudWise` (Problem 2, Variant `27`)
+- **Live Demo:** https://cloudwise-fo0r.onrender.com
+- **Health Endpoint:** https://cloudwise-fo0r.onrender.com/health
+- **GitHub Repository:** https://github.com/pandeyprachi0172/CloudWise
 - **Demo Video:** `[Your 2–3 Minute Unlisted YouTube/Drive Link]`
 
 ---

@@ -1,5 +1,6 @@
 require("dotenv").config();
 const path = require("path");
+const { execSync } = require("child_process");
 const express = require("express");
 const securityMiddleware = require("./middleware/security");
 const errorHandler = require("./middleware/errorHandler");
@@ -7,6 +8,20 @@ const apiRoutes = require("./routes/api");
 
 const app = express();
 const PORT = process.env.PORT || 3000;
+
+function getDeployCommit() {
+  if (process.env.RENDER_GIT_COMMIT) return process.env.RENDER_GIT_COMMIT;
+  if (process.env.GIT_COMMIT) return process.env.GIT_COMMIT;
+  try {
+    return execSync("git rev-parse --short HEAD", { stdio: ["ignore", "pipe", "ignore"] })
+      .toString()
+      .trim();
+  } catch {
+    return "unknown";
+  }
+}
+
+const DEPLOY_COMMIT = getDeployCommit();
 
 app.disable("x-powered-by");
 app.use(securityMiddleware);
@@ -17,6 +32,9 @@ app.get("/health", (req, res) => {
   res.json({
     status: "healthy",
     application: "CloudWise",
+    roll_no: "2500320100827",
+    problem: "CloudWise",
+    commit: DEPLOY_COMMIT,
     timestamp: new Date().toISOString(),
   });
 });

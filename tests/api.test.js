@@ -45,6 +45,9 @@ async function runTests() {
     assert.strictEqual(health.status, 200);
     assert.strictEqual(health.body.status, "healthy");
     assert.strictEqual(health.body.application, "CloudWise");
+    assert.strictEqual(health.body.roll_no, "2500320100827");
+    assert.strictEqual(health.body.problem, "CloudWise");
+    assert.ok(typeof health.body.commit === "string" && health.body.commit.length > 0);
     assert.ok(health.body.timestamp);
 
     // 2. POST /api/advisor/service (valid & invalid)
