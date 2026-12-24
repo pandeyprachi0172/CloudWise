@@ -1,0 +1,449 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CloudWise – Smart Cloud Service & Cost Advisor</title>
+  <link rel="stylesheet" href="css/style.css" />
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+</head>
+<body>
+  <div class="app-layout">
+    <!-- Sidebar Navigation -->
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar-header">
+        <div class="brand">
+          <span class="brand-icon">☁️</span>
+          <div>
+            <h1>CloudWise</h1>
+            <span class="brand-sub">Smart Cloud Advisor</span>
+          </div>
+        </div>
+        <button class="close-sidebar-btn" id="closeSidebarBtn" aria-label="Close menu">✕</button>
+      </div>
+
+      <nav class="sidebar-nav" aria-label="Main Navigation">
+        <button class="nav-item active" data-page="dashboard">
+          <span class="nav-icon">📊</span> Dashboard
+        </button>
+        <button class="nav-item" data-page="service-advisor">
+          <span class="nav-icon">🧩</span> Service Model Advisor
+        </button>
+        <button class="nav-item" data-page="deployment-advisor">
+          <span class="nav-icon">🌐</span> Deployment Advisor
+        </button>
+        <button class="nav-item" data-page="cost-calculator">
+          <span class="nav-icon">💰</span> Cost Calculator
+        </button>
+        <button class="nav-item" data-page="autoscaling">
+          <span class="nav-icon">📈</span> Auto-Scaling Simulator
+        </button>
+        <button class="nav-item" data-page="analytics">
+          <span class="nav-icon">📉</span> Analytics
+        </button>
+        <button class="nav-item" data-page="scenarios">
+          <span class="nav-icon">💾</span> Saved Scenarios
+        </button>
+        <button class="nav-item" data-page="how-we-decide">
+          <span class="nav-icon">📖</span> How We Decide
+        </button>
+      </nav>
+
+      <div class="sidebar-footer">
+        <div class="status-pill">
+          <span class="status-dot"></span> Official ABES Rates (INR)
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Content Area -->
+    <div class="main-wrapper">
+      <header class="topbar">
+        <button class="menu-btn" id="menuBtn" aria-label="Open menu">☰</button>
+        <h2 id="pageTitle">Dashboard Overview</h2>
+        <div class="sample-badge" style="background: #dbeafe; color: #1d4ed8;">
+          ✓ Official ABES Cloud Rate Card (₹ INR)
+        </div>
+      </header>
+
+      <main class="content">
+        <!-- 1. Dashboard Overview Page -->
+        <section id="page-dashboard" class="page active">
+          <div class="kpi-grid">
+            <div class="card kpi-card">
+              <span class="kpi-label">Recommended Service</span>
+              <strong class="kpi-value" id="dashService">PaaS</strong>
+              <span class="kpi-sub">Balanced control &amp; speed</span>
+            </div>
+            <div class="card kpi-card">
+              <span class="kpi-label">Recommended Deployment</span>
+              <strong class="kpi-value" id="dashDeployment">Public Cloud</strong>
+              <span class="kpi-sub">Cost-effective &amp; scalable</span>
+            </div>
+            <div class="card kpi-card">
+              <span class="kpi-label">Cheapest Monthly Cost</span>
+              <strong class="kpi-value" id="dashCost">₹1,500.00</strong>
+              <span class="kpi-sub">Official ABES rate card</span>
+            </div>
+            <div class="card kpi-card">
+              <span class="kpi-label">Peak Auto-Scale Instances</span>
+              <strong class="kpi-value" id="dashInstances">6</strong>
+              <span class="kpi-sub">24-hr simulation peak</span>
+            </div>
+          </div>
+
+          <div class="grid-2">
+            <div class="card">
+              <h3>Quick Actions</h3>
+              <p class="muted">Jump directly to any advisor or simulation tool:</p>
+              <div class="quick-actions">
+                <button class="btn btn-primary" data-goto="service-advisor">Run Service Advisor</button>
+                <button class="btn btn-secondary" data-goto="deployment-advisor">Run Deployment Advisor</button>
+                <button class="btn btn-secondary" data-goto="cost-calculator">Calculate Monthly Cost</button>
+                <button class="btn btn-secondary" data-goto="autoscaling">Simulate 24-Hr Scaling</button>
+              </div>
+            </div>
+            <div class="card">
+              <h3>Monthly Cost Distribution (₹)</h3>
+              <div class="chart-box">
+                <canvas id="dashboardChart"></canvas>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- 2. Service Model Advisor Page -->
+        <section id="page-service-advisor" class="page">
+          <div class="grid-2">
+            <div class="card">
+              <h3>Service Model Advisor (IaaS / PaaS / SaaS)</h3>
+              <p class="muted">Answer a few questions about your workload to get a service model recommendation.</p>
+              <form id="serviceForm" class="form-stack">
+                <label>
+                  Infrastructure Control Needed
+                  <select id="svcControl">
+                    <option value="high">High (Full OS, networking &amp; VM control)</option>
+                    <option value="medium" selected>Medium (Focus on code, managed runtime)</option>
+                    <option value="low">Low (Ready-to-use software, zero maintenance)</option>
+                  </select>
+                </label>
+                <label>
+                  Team Size &amp; DevOps Expertise
+                  <select id="svcTeam">
+                    <option value="large">Large team with dedicated DevOps</option>
+                    <option value="small" selected>Small developer team</option>
+                    <option value="none">No dedicated IT / DevOps team</option>
+                  </select>
+                </label>
+                <label>
+                  Primary Use Case
+                  <select id="svcUseCase">
+                    <option value="custom-infra">Custom servers, legacy migration, or VMs</option>
+                    <option value="web-app" selected>Web app, API, or hackathon prototype</option>
+                    <option value="business-tool">Email, CRM, or office productivity</option>
+                  </select>
+                </label>
+                <button type="submit" class="btn btn-primary">Get Service Recommendation</button>
+              </form>
+            </div>
+
+            <div class="card result-card" id="serviceResult">
+              <h3>Recommendation Result</h3>
+              <div class="result-badge" id="svcBadge">PaaS</div>
+              <p id="svcSummary">Platform as a Service (PaaS) is ideal for small teams building web apps or APIs without managing underlying servers.</p>
+              <ul id="svcReasons" class="reason-list">
+                <li>Managed runtime &amp; automatic patching</li>
+                <li>Faster deployment for hackathons &amp; MVPs</li>
+                <li>Lower operational overhead than IaaS</li>
+              </ul>
+            </div>
+          </div>
+        </section>
+
+        <!-- 3. Deployment Model Advisor Page -->
+        <section id="page-deployment-advisor" class="page">
+          <div class="grid-2">
+            <div class="card">
+              <h3>Deployment Model Advisor</h3>
+              <p class="muted">Find the right deployment model: Public, Private, Hybrid, or Community Cloud.</p>
+              <form id="deploymentForm" class="form-stack">
+                <label>
+                  Data Sensitivity &amp; Compliance
+                  <select id="depSensitivity">
+                    <option value="low" selected>Standard / Public-facing data</option>
+                    <option value="high">Strict (Healthcare, Finance, Gov)</option>
+                    <option value="mixed">Mixed (Sensitive core + public web)</option>
+                    <option value="shared">Shared across partner organizations</option>
+                  </select>
+                </label>
+                <label>
+                  Budget Priority
+                  <select id="depBudget">
+                    <option value="low" selected>Minimize upfront cost (Pay-as-you-go)</option>
+                    <option value="high">Dedicated hardware budget available</option>
+                    <option value="balanced">Balanced (Keep existing on-prem + cloud)</option>
+                  </select>
+                </label>
+                <label>
+                  Scalability Requirement
+                  <select id="depScale">
+                    <option value="elastic" selected>High elasticity / unpredictable spikes</option>
+                    <option value="steady">Steady, predictable internal load</option>
+                  </select>
+                </label>
+                <button type="submit" class="btn btn-primary">Get Deployment Recommendation</button>
+              </form>
+            </div>
+
+            <div class="card result-card" id="deploymentResult">
+              <h3>Recommendation Result</h3>
+              <div class="result-badge" id="depBadge">Public Cloud</div>
+              <p id="depSummary">Public Cloud offers maximum elasticity and pay-as-you-go pricing with zero upfront hardware cost.</p>
+              <ul id="depReasons" class="reason-list">
+                <li>No capital expenditure on physical servers</li>
+                <li>Instant global scaling for traffic spikes</li>
+                <li>Ideal for standard/public-facing workloads</li>
+              </ul>
+            </div>
+          </div>
+        </section>
+
+        <!-- 4. Cost Calculator Page -->
+        <section id="page-cost-calculator" class="page">
+          <div class="grid-2">
+            <div class="card">
+              <h3>Monthly Cost Calculator (Official ABES Rates)</h3>
+              <p class="muted">Compare On-Demand IaaS, Reserved IaaS, PaaS, SaaS, and On-Premise for a 30-day (720-hour) month in INR (₹).</p>
+              <form id="costForm" class="form-stack">
+                <label>
+                  Users
+                  <input type="number" id="calcUsers" min="1" max="10000" value="10" required />
+                </label>
+                <label>
+                  IaaS VM Size
+                  <select id="calcVmSize">
+                    <option value="small">Small (₹4/hr, 100 req/s)</option>
+                    <option value="medium" selected>Medium (₹8/hr, 200 req/s)</option>
+                    <option value="large">Large (₹16/hr, 400 req/s)</option>
+                  </select>
+                </label>
+                <label>
+                  Compute Instances
+                  <input type="number" id="calcInstances" min="1" max="100" value="1" required />
+                </label>
+                <label>
+                  Storage (GB) — ₹2/GB-month
+                  <input type="number" id="calcStorage" min="0" max="50000" value="100" required />
+                </label>
+                <label>
+                  Data Transfer Out (GB/month) — ₹5/GB
+                  <input type="number" id="calcBandwidth" min="0" max="50000" value="50" required />
+                </label>
+                <label>
+                  OS-Level Control Needed?
+                  <select id="calcOsControl">
+                    <option value="no" selected>No</option>
+                    <option value="yes">Yes</option>
+                  </select>
+                </label>
+                <label>
+                  Data Must Stay on Campus?
+                  <select id="calcCampusData">
+                    <option value="no" selected>No</option>
+                    <option value="yes">Yes</option>
+                  </select>
+                </label>
+                <button type="submit" class="btn btn-primary">Calculate Official Cost (₹)</button>
+              </form>
+            </div>
+
+            <div class="card">
+              <h3>Cost Breakdown &amp; 5-Model Comparison (₹)</h3>
+              <div class="cost-total-box">
+                <span>Cheapest Option (<strong id="calcCheapestModel">SaaS</strong>):</span>
+                <strong id="calcTotal">₹1,500.00</strong>
+              </div>
+              <div class="breakdown-list" id="calcBreakdown">
+                <div class="breakdown-row"><span>On-Demand IaaS Compute</span><strong id="bkCompute">₹5,760.00</strong></div>
+                <div class="breakdown-row"><span>Storage (₹2/GB)</span><strong id="bkStorage">₹200.00</strong></div>
+                <div class="breakdown-row"><span>Data Transfer Out (₹5/GB)</span><strong id="bkBandwidth">₹250.00</strong></div>
+              </div>
+              <div class="breakdown-list" id="calcModelComparison"></div>
+              <div class="chart-box">
+                <canvas id="costChart"></canvas>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- 5. Auto-Scaling Simulator Page -->
+        <section id="page-autoscaling" class="page">
+          <div class="card">
+            <h3>24-Hour Auto-Scaling Simulator (Official ABES Rules)</h3>
+            <p class="muted">Target utilisation: 70% · Minimum instances: 1 · Scale-up delay: 1 hour (new instances serve traffic from the next hour).</p>
+            <form id="scalingForm" class="form-stack">
+              <div class="form-inline">
+                <label>
+                  Traffic Template
+                  <select id="scalePattern">
+                    <option value="college-erp">College ERP (Campus Peak)</option>
+                    <option value="food-delivery">Food Delivery (Lunch &amp; Dinner)</option>
+                    <option value="steady">Steady (1.5x peak)</option>
+                    <option value="business" selected>Business Hours Spike (3x peak)</option>
+                    <option value="viral">Viral / Hackathon Spike (5x peak)</option>
+                  </select>
+                </label>
+                <label>
+                  Instance Capacity (req/s)
+                  <input type="number" id="scaleCapacity" min="50" max="1000" value="200" required />
+                </label>
+                <button type="submit" class="btn btn-primary">Run 24-Hr Simulation</button>
+              </div>
+              <label>
+                24-Hour Traffic Curve (24 comma-separated req/s values, 00:00 to 23:00)
+                <input type="text" id="customTrafficInput" placeholder="20,15,15,..." />
+              </label>
+              <span id="trafficError" class="muted" style="color:#dc2626;"></span>
+            </form>
+          </div>
+
+          <div class="kpi-grid" style="margin-top: 1rem;">
+            <div class="card kpi-card">
+              <span class="kpi-label">Min Instances</span>
+              <strong class="kpi-value" id="simMin">1</strong>
+            </div>
+            <div class="card kpi-card">
+              <span class="kpi-label">Peak Required</span>
+              <strong class="kpi-value" id="simPeak">3</strong>
+            </div>
+            <div class="card kpi-card">
+              <span class="kpi-label">Over-Provisioning Waste</span>
+              <strong class="kpi-value" id="simWaste">0%</strong>
+            </div>
+            <div class="card kpi-card">
+              <span class="kpi-label">Money Saved (₹)</span>
+              <strong class="kpi-value" id="simCost">₹0.00</strong>
+            </div>
+            <div class="card kpi-card">
+              <span class="kpi-label">SLA Breach Hours</span>
+              <strong class="kpi-value" id="simHours">0</strong>
+              <span class="kpi-sub" id="simBreachList">None</span>
+            </div>
+          </div>
+
+          <div class="card" style="margin-top: 1rem;">
+            <h3>24-Hour Traffic vs. Active Instances</h3>
+            <div class="chart-box chart-tall">
+              <canvas id="scalingChart"></canvas>
+            </div>
+          </div>
+        </section>
+
+        <!-- 6. Analytics Page -->
+        <section id="page-analytics" class="page">
+          <div class="grid-2">
+            <div class="card">
+              <h3>Service Model Cost Comparison <span class="tag-sample">Sample</span></h3>
+              <p class="muted">Estimated monthly cost comparison across IaaS, PaaS, and SaaS for a medium workload.</p>
+              <div class="chart-box">
+                <canvas id="analyticsModelChart"></canvas>
+              </div>
+            </div>
+            <div class="card">
+              <h3>Deployment Cost vs. Control <span class="tag-sample">Sample</span></h3>
+              <p class="muted">Relative monthly cost index across deployment models.</p>
+              <div class="chart-box">
+                <canvas id="analyticsDeployChart"></canvas>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- 7. Saved Scenarios Page (Neon PostgreSQL) -->
+        <section id="page-scenarios" class="page">
+          <div class="grid-2">
+            <div class="card">
+              <h3>Save Current Scenario</h3>
+              <p class="muted">Save your current workload, recommendations, cost breakdown, and scaling results to Neon PostgreSQL.</p>
+              <form id="saveScenarioForm" class="form-stack">
+                <label>
+                  Scenario Name
+                  <input type="text" id="scenarioName" placeholder="e.g., College ERP Peak Load" required />
+                </label>
+                <button type="submit" class="btn btn-primary">Save Scenario to Neon</button>
+              </form>
+              <p id="scenarioStatus" class="muted" style="margin-top: 0.75rem;"></p>
+
+              <h3 style="margin-top: 1.5rem;">Saved Scenarios</h3>
+              <div id="savedScenariosList" class="breakdown-list">
+                <p class="muted">Loading saved scenarios...</p>
+              </div>
+            </div>
+
+            <div class="card" id="scenarioDetailCard">
+              <h3>Scenario Details</h3>
+              <p class="muted" id="scenarioDetailHint">Select a saved scenario to view its full details and shareable link.</p>
+              <div id="scenarioDetailBody" style="display: none;">
+                <div class="cost-total-box">
+                  <a id="detailShareUrl" href="/scenario/1" style="word-break: break-all;">/scenario/1</a>
+                  <button type="button" class="btn btn-secondary" id="copyScenarioLinkBtn">Copy Link</button>
+                </div>
+                <div id="detailContent" class="form-stack"></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="card" style="margin-top: 1.25rem;">
+            <h3>Side-by-Side Scenario Comparison</h3>
+            <p class="muted">Select any two saved scenarios to compare workload inputs, recommendations, all 5 cost models, and scaling results.</p>
+            <div class="form-inline">
+              <label>
+                Scenario A
+                <select id="compareScenarioA"></select>
+              </label>
+              <label>
+                Scenario B
+                <select id="compareScenarioB"></select>
+              </label>
+              <button type="button" class="btn btn-primary" id="compareScenariosBtn">Compare Scenarios</button>
+            </div>
+            <div id="comparisonResult" style="margin-top: 1rem; overflow-x: auto;"></div>
+          </div>
+        </section>
+
+        <!-- 8. How We Decide Page -->
+        <section id="page-how-we-decide" class="page">
+          <div class="grid-2">
+            <div class="card">
+              <h3>Service Model Rules (IaaS / PaaS / SaaS)</h3>
+              <p class="muted">Transparent rule-based scoring from <code>services/advisorService.js</code>:</p>
+              <ul class="reason-list">
+                <li><strong>Control Needed:</strong> High (+4 IaaS), Medium (+4 PaaS), Low (+4 SaaS).</li>
+                <li><strong>Management &amp; Maintenance:</strong> Full/Self (+3 IaaS), Minimal/Shared (+3 PaaS), None/Provider (+3 SaaS).</li>
+                <li><strong>App Development:</strong> Custom Infra (+2 IaaS), Build Web/API (+2 PaaS), Ready Software (+2 SaaS).</li>
+                <li><strong>Budget Tie-in:</strong> Low budget + Low control (+1 SaaS); High budget + High control (+1 IaaS).</li>
+              </ul>
+              <p class="muted" style="margin-top: 0.75rem;"><strong>Example:</strong> A small startup building a web app with minimal DevOps scores highest for <strong>PaaS</strong>.</p>
+            </div>
+
+            <div class="card">
+              <h3>Deployment Model Rules (Public / Private / Hybrid / Community)</h3>
+              <p class="muted">Transparent rule-based scoring from <code>services/advisorService.js</code>:</p>
+              <ul class="reason-list">
+                <li><strong>Community Cloud:</strong> Selected immediately (+10) if resources are shared across partner organizations.</li>
+                <li><strong>Security &amp; Privacy:</strong> Strict/High (+4 Private, +2 Hybrid), Medium (+4 Hybrid), Standard/Low (+4 Public).</li>
+                <li><strong>Budget:</strong> Low (+3 Public), High (+3 Private), Balanced (+2 Hybrid).</li>
+                <li><strong>Scalability &amp; Control:</strong> High elasticity (+3 Public, +2 Hybrid); Steady load (+1 Private); High infra control (+2 Private).</li>
+              </ul>
+              <p class="muted" style="margin-top: 0.75rem;"><strong>Example:</strong> A college ERP with strict campus data privacy and high budget scores highest for <strong>Private Cloud</strong>.</p>
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <script src="js/charts.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
