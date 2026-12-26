@@ -8,7 +8,8 @@
 - **Live Demo:** https://cloudwise-fo0r.onrender.com
 - **Health Endpoint:** https://cloudwise-fo0r.onrender.com/health
 - **GitHub Repository:** https://github.com/pandeyprachi0172/CloudWise
-- **Demo Video:** `[Your 2–3 Minute Unlisted YouTube/Drive Link]`
+- **Demo Video:** `[https://youtu.be/myE5CW010uI]`
+- **System Architecture:** [View Architecture](architecture.png)
 
 ---
 
@@ -26,9 +27,9 @@
 11. [Testing](#testing)
 12. [Screenshots](#screenshots)
 13. [Free-Tier Deployment Guide](#free-tier-deployment-guide)
-14. [Scaling to 800 Users](#scaling-to-800-users)
+14. [Scaling Considerations for 800 Users](#scaling-considerations-for-800-users)
 15. [Limitations & Future Improvements](#limitations--future-improvements)
-16. [AI Assistance Declaration](#ai-assistance-declaration)
+16. [AI Assistance](#ai-assistance)
 
 ---
 
@@ -59,6 +60,8 @@ CloudWise helps a startup (such as one from the ABES incubation cell) decide how
 ---
 
 ## System Architecture
+
+![CloudWise System Architecture](architecture.png)
 
 ```mermaid
 flowchart LR
@@ -184,9 +187,9 @@ node tests/scenarioService.test.js
 
 ---
 
-## Scaling to 800 Users
-If 800 students access CloudWise simultaneously, a single free-tier Render instance and Neon's pooled connections handle lightweight stateless API requests well, while Neon's scale-to-zero cold start or single-instance CPU saturation during concurrent requests would be the first bottleneck. Horizontal auto-scaling (multiple stateless Node.js instances behind a load balancer) and Neon connection pooling resolve this without losing any scenario data.
+## Scaling Considerations for 800 Users
 
+CloudWise is designed with a modular backend and database connection pooling to support future scalability. For workloads involving 800 users, additional backend instances, load balancing, and database capacity optimization may be required. Actual performance would need to be verified through load testing.
 ---
 
 ## Limitations & Future Improvements
@@ -195,5 +198,15 @@ If 800 students access CloudWise simultaneously, a single free-tier Render insta
 
 ---
 
-## AI Assistance Declaration
-This project is my own individual work. AI coding assistance (Antigravity) was used to help structure modules, write unit/integration tests, and draft documentation, all of which I reviewed and tested.
+## AI Assistance
+
+AI tools were used during development for coding assistance, debugging, and improving documentation. All suggested changes were reviewed, tested, and modified as required during the development process.
+
+
+---
+
+## Copyright
+
+© 2026 Prachi Pandey. All rights reserved.
+
+This project was developed as part of the ABES Cloud Hackathon 2026. Unauthorized copying, redistribution, or commercial use of this project without permission is not permitted.
