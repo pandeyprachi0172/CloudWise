@@ -161,13 +161,19 @@ node tests/scenarioService.test.js
 ```
 
 ---
-
 ## Screenshots
+
 ### Dashboard Overview
 ![CloudWise Dashboard](dashboard.png)
-- `[Screenshot 2: Monthly Cost Calculator (INR)]`
-- `[Screenshot 3: 24-Hour Auto-Scaling Simulator]`
-- `[Screenshot 4: Saved Scenarios & Side-by-Side Comparison]`
+
+### Cost Calculator
+![CloudWise Cost Calculator](cost_calculator.png)
+
+### 24-Hour Auto-Scaling Simulator
+![CloudWise Auto Scaling](Auto_scalling.png)
+
+### Saved Scenarios & Side-by-Side Comparison
+![CloudWise Saved Scenarios](compare.png)
 
 ---
 
