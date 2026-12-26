@@ -2,7 +2,7 @@
 
 **Summary:** Smart cloud service advisor, 5-model INR cost calculator, and 24-hour auto-scaling simulator.
 
-- **Student Name:** `[Your Name]`
+- **Student Name:** `[Prachi Pandey]`
 - **University Roll Number:** `2500320100827`
 - **Problem Chosen:** `CloudWise` (Problem 2, Variant `27`)
 - **Live Demo:** https://cloudwise-fo0r.onrender.com
@@ -137,16 +137,16 @@ Configured in `config/db.js` using `process.env.DATABASE_URL` (SSL enabled). Tab
 ---
 
 ## API Documentation
-- `GET /health` → Returns `{ "status": "healthy", "application": "CloudWise", "timestamp": "..." }`
-- `POST /api/advisor/service` → Service model recommendation
-- `POST /api/advisor/deployment` → Deployment model recommendation
-- `POST /api/cost/calculate` → 5-model monthly cost breakdown (INR)
-- `POST /api/scaling/simulate` → 24-hour auto-scaling simulation
-- `POST /api/estimate` → Combined recommendation, cost breakdown, and scaling summary
-- `POST /api/scenarios` → Save scenario to Neon PostgreSQL
-- `GET /api/scenarios` → List saved scenarios
-- `GET /api/scenarios/:id` → Retrieve a single saved scenario
 
+- `GET /health` → Returns application health, roll number, problem name, and deployed Git commit.
+- `POST /api/advisor/service` → Service model recommendation.
+- `POST /api/advisor/deployment` → Deployment model recommendation.
+- `POST /api/cost/calculate` → Five-model monthly cost breakdown (INR).
+- `POST /api/scaling/simulate` → 24-hour auto-scaling simulation.
+- `POST /api/estimate` → Combined recommendation, cost breakdown, and scaling summary.
+- `POST /api/scenarios` → Save scenario to Neon PostgreSQL.
+- `GET /api/scenarios` → List saved scenarios.
+- `GET /api/scenarios/:id` → Retrieve a single saved scenario.
 ---
 
 ## Testing
@@ -163,7 +163,8 @@ node tests/scenarioService.test.js
 ---
 
 ## Screenshots
-- `[Screenshot 1: Dashboard Overview]`
+### Dashboard Overview
+![CloudWise Dashboard](dashboard.png)
 - `[Screenshot 2: Monthly Cost Calculator (INR)]`
 - `[Screenshot 3: 24-Hour Auto-Scaling Simulator]`
 - `[Screenshot 4: Saved Scenarios & Side-by-Side Comparison]`
