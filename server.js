@@ -52,8 +52,8 @@ app.get("/scenario/:id", (req, res) => {
 app.use(errorHandler);
 
 if (require.main === module) {
-  app.listen(PORT, () => {
-    console.log(`CloudWise server running at http://localhost:${PORT}`);
+  app.listen(PORT, "0.0.0.0", () => {
+    console.log(`CloudWise server running on port ${PORT}`);
   });
 }
 
