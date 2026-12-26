@@ -2,13 +2,13 @@
 
 **Summary:** Smart cloud service advisor, 5-model INR cost calculator, and 24-hour auto-scaling simulator.
 
-- **Student Name:** `[Prachi Pandey]`
+- **Student Name:** Prachi Pandey
 - **University Roll Number:** `2500320100827`
 - **Problem Chosen:** `CloudWise` (Problem 2, Variant `27`)
 - **Live Demo:** https://cloudwise-fo0r.onrender.com
 - **Health Endpoint:** https://cloudwise-fo0r.onrender.com/health
 - **GitHub Repository:** https://github.com/pandeyprachi0172/CloudWise
-- **Demo Video:** `[https://youtu.be/myE5CW010uI]`
+- **Demo Video:** https://youtu.be/myE5CW010uI
 - **System Architecture:** [View Architecture](architecture.png)
 
 ---
@@ -30,6 +30,7 @@
 14. [Scaling Considerations for 800 Users](#scaling-considerations-for-800-users)
 15. [Limitations & Future Improvements](#limitations--future-improvements)
 16. [AI Assistance](#ai-assistance)
+17. [Copyright](#copyright)
 
 ---
 
@@ -190,6 +191,7 @@ node tests/scenarioService.test.js
 ## Scaling Considerations for 800 Users
 
 CloudWise is designed with a modular backend and database connection pooling to support future scalability. For workloads involving 800 users, additional backend instances, load balancing, and database capacity optimization may be required. Actual performance would need to be verified through load testing.
+
 ---
 
 ## Limitations & Future Improvements
